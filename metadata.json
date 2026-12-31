@@ -1,0 +1,6 @@
+{
+  "name": "Taz Furniture",
+  "description": "Real-time workshop, sales, inventory, delivery scheduling, and profit & loss management platform for Taz Furniture.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

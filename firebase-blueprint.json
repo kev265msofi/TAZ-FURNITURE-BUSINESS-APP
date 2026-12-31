@@ -1,0 +1,176 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Private user account profile storing email and active workspace pointer.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "defaultWorkspaceId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "photoURL", "defaultWorkspaceId", "createdAt", "updatedAt"]
+    },
+    "Workspace": {
+      "title": "Workspace",
+      "description": "Organization workspace configuration for Taz Furniture operations.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "currency": { "type": "string", "enum": ["USD", "GBP", "EUR", "ZAR", "ZMW", "KES", "NGN"] },
+        "defaultLabourRate": { "type": "number" },
+        "monthlyOverhead": { "type": "number" },
+        "seeded": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "ownerId", "currency", "defaultLabourRate", "monthlyOverhead", "seeded", "createdAt", "updatedAt"]
+    },
+    "WorkspaceMember": {
+      "title": "Workspace Member",
+      "description": "Role-based access record for team members inside a workspace.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin", "sales", "workshop", "delivery"] },
+        "active": { "type": "boolean" },
+        "addedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "active", "addedBy", "createdAt", "updatedAt"]
+    },
+    "InventoryItem": {
+      "title": "Inventory Item",
+      "description": "Raw materials or finished furniture showroom stock item.",
+      "type": "object",
+      "properties": {
+        "sku": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "category": { "type": "string", "enum": ["timber", "upholstery", "hardware", "finishing", "finished_goods"] },
+        "unit": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "stockQty": { "type": "number" },
+        "reorderLevel": { "type": "number" },
+        "unitCost": { "type": "number" },
+        "supplier": { "type": "string", "maxLength": 120 },
+        "location": { "type": "string", "maxLength": 80 },
+        "imageKey": { "type": "string", "enum": ["", "table", "chair", "sideboard"] },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sku", "name", "category", "unit", "stockQty", "reorderLevel", "unitCost", "supplier", "location", "imageKey", "ownerId", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Customer Order",
+      "description": "Customer order tracking sales, workshop stage, material & labour costs, and delivery.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "customerContact": { "type": "string", "maxLength": 120 },
+        "deliveryAddress": { "type": "string", "maxLength": 240 },
+        "itemName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "category": { "type": "string", "enum": ["dining", "seating", "storage", "bedroom", "office", "custom"] },
+        "quantity": { "type": "number" },
+        "salePrice": { "type": "number" },
+        "depositPaid": { "type": "number" },
+        "paymentStatus": { "type": "string", "enum": ["unpaid", "partial", "paid"] },
+        "stage": { "type": "string", "enum": ["quote", "queued", "milling", "assembly", "finishing", "ready", "dispatched", "delivered", "cancelled"] },
+        "assignedCraftsman": { "type": "string", "maxLength": 100 },
+        "materialCost": { "type": "number" },
+        "labourHours": { "type": "number" },
+        "labourRate": { "type": "number" },
+        "labourCost": { "type": "number" },
+        "otherDirectCost": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "dueDate": { "type": "string", "maxLength": 20 },
+        "deliveryDate": { "type": "string", "maxLength": 20 },
+        "driverName": { "type": "string", "maxLength": 100 },
+        "vehicle": { "type": "string", "maxLength": 80 },
+        "imageKey": { "type": "string", "enum": ["", "table", "chair", "sideboard"] },
+        "orderMonth": { "type": "string", "minLength": 7, "maxLength": 7, "pattern": "^[0-9]{4}-[0-9]{2}$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "customerName", "customerContact", "deliveryAddress", "itemName", "category", "quantity", "salePrice", "depositPaid", "paymentStatus", "stage", "assignedCraftsman", "materialCost", "labourHours", "labourRate", "labourCost", "otherDirectCost", "notes", "dueDate", "deliveryDate", "driverName", "vehicle", "imageKey", "orderMonth", "ownerId", "createdAt", "updatedAt"]
+    },
+    "CostLog": {
+      "title": "Job Cost Log",
+      "description": "Itemized material, labour, or direct job cost entry linked to an order.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderNumber": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "logType": { "type": "string", "enum": ["material", "labour", "other"] },
+        "description": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "inventoryItemId": { "type": "string", "maxLength": 128 },
+        "quantity": { "type": "number" },
+        "unitCost": { "type": "number" },
+        "totalCost": { "type": "number" },
+        "workerName": { "type": "string", "maxLength": 100 },
+        "loggedDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "orderNumber", "logType", "description", "inventoryItemId", "quantity", "unitCost", "totalCost", "workerName", "loggedDate", "ownerId", "createdAt", "updatedAt"]
+    },
+    "Expense": {
+      "title": "Operating Expense",
+      "description": "Workshop and showroom overhead expense for net profit and loss reporting.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "category": { "type": "string", "enum": ["rent", "utilities", "salaries", "delivery_fuel", "tooling", "marketing", "other"] },
+        "amount": { "type": "number" },
+        "expenseDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "expenseMonth": { "type": "string", "minLength": 7, "maxLength": 7, "pattern": "^[0-9]{4}-[0-9]{2}$" },
+        "vendor": { "type": "string", "maxLength": 120 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "amount", "expenseDate", "expenseMonth", "vendor", "notes", "ownerId", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile with private email and default workspace reference."
+    },
+    "/workspaces/{workspaceId}": {
+      "schema": { "$ref": "#/entities/Workspace" },
+      "description": "Top-level workspace config and master access gate for Taz Furniture operations."
+    },
+    "/workspaces/{workspaceId}/members/{memberUid}": {
+      "schema": { "$ref": "#/entities/WorkspaceMember" },
+      "description": "Workspace team members with role-based permissions."
+    },
+    "/workspaces/{workspaceId}/inventory/{itemId}": {
+      "schema": { "$ref": "#/entities/InventoryItem" },
+      "description": "Raw materials and finished furniture inventory catalog."
+    },
+    "/workspaces/{workspaceId}/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Unified customer orders, workshop status, direct costs, and delivery schedule."
+    },
+    "/workspaces/{workspaceId}/costLogs/{logId}": {
+      "schema": { "$ref": "#/entities/CostLog" },
+      "description": "Detailed job cost logs for material and labour audit trail."
+    },
+    "/workspaces/{workspaceId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Operating overhead expenses for monthly P&L calculation."
+    }
+  }
+}
